@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Нагрузочное тестирование - Тихая Гавань</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        body {
+            background: #0a0a1a;
+            color: #eee;
+            padding: 20px;
+        }
+        .metric-card {
+            background: #1a1a2e;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+        .metric-label {
+            color: #888;
+            font-size: 0.8rem;
+        }
+        .good { color: #00ff88; }
+        .warning { color: #ffaa44; }
+        .bad { color: #ff4444; }
+        .progress-bar-load {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff88, #ffaa44, #ff4444);
+            transition: width 0.1s;
+        }
+        .test-running {
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center mb-4"><i class="bi bi-lightning-charge-fill"></i> Нагрузочное тестирование</h1>
+        <p class="text-center text-muted mb-4">Стресс-тест производительности сайта</p>
+        
+        <div class="row">
+            <div class="col-md-3">
+                <div class="metric-card">
+                    <div class="metric-value" id="opsCount">0</div>
+                    <div class="metric-label">Операций/сек</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="metric-card">
+                    <div class="metric-value" id="avgTime">0</div>
+                    <div class="metric-label">Ср. время (мс)</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="metric-card">
+                    <div class="metric-value" id="totalOps">0</div>
+                    <div class="metric-label">Всего операций</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="metric-card">
+                    <div class="metric-value" id="errorRate">0%</div>
+                    <div class="metric-label">Ошибки</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card bg-dark p-4 mb-4">
+            <h5><i class="bi bi-sliders2"></i> Настройки теста</h5>
+            <div class="row">
+                <div class="col-md-4">
+                    <label>Количество итераций:</label>
+                    <input type="number" id="iterations" class="form-control" value="1000">
+                </div>
+                <div class="col-md-4">
+                    <label>Задержка между операциями (мс):</label>
+                    <input type="number" id="delay" class="form-control" value="0">
+                </div>
+                <div class="col-md-4">
+                    <label>Тип теста:</label>
+                    <select id="testType" class="form-control">
+                        <option value="localStorage">localStorage запись/чтение</option>
+                        <option value="dom">DOM манипуляции</option>
+                        <option value="mixed">Смешанный</option>
+                        <option value="stress">Максимальная нагрузка</option>
+                    </select>
+                </div>
+            </div>
+            <div class="mt-3">
+                <button class="btn btn-danger" onclick="runLoadTest()" id="startBtn"><i class="bi bi-play-fill"></i> Запустить нагрузочный тест</button>
+                <button class="btn btn-secondary" onclick="stopTest()" id="stopBtn" disabled><i class="bi bi-stop-fill"></i> Остановить</button>
+            </div>
+        </div>
+        
+        <div class="card bg-dark p-4">
+            <h5><i class="bi bi-graph-up"></i> Результаты тестирования</h5>
+            <div id="resultsTable" class="mt-3"></div>
+            <canvas id="performanceChart" width="400" height="200" style="max-width:100%; margin-top:20px;"></canvas>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        let running = false;
+        let results = [];
+        let chart;
+        
+        function initChart() {
+            const ctx = document.getElementById('performanceChart').getContext('2d');
+            chart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Время выполнения (мс)',
+                        data: [],
+                        borderColor: '#4a90b0',
+                        backgroundColor: 'rgba(74,144,176,0.1)',
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: { title: { display: true, text: 'Время (мс)' } },
+                        x: { title: { display: true, text: 'Операция №' } }
+                    }
+                }
+            });
+        }
+        
+        function updateMetrics() {
+            if (results.length === 0) return;
+            
+            const totalOps = results.length;
+            const avgTime = results.reduce((a,b) => a + b.time, 0) / totalOps;
+            const errorCount = results.filter(r => r.error).length;
+            const errorRate = (errorCount / totalOps) * 100;
+            
+           
+            const opsPerSec = totalOps > 0 ? Math.round(1000 / avgTime) : 0;
+            
+            document.getElementById('opsCount').innerText = opsPerSec;
+            document.getElementById('avgTime').innerText = avgTime.toFixed(2);
+            document.getElementById('totalOps').innerText = totalOps;
+            document.getElementById('errorRate').innerText = errorRate.toFixed(1) + '%';
+            
+            
+            const avgElem = document.getElementById('avgTime');
+            if (avgTime < 10) avgElem.className = 'metric-value good';
+            else if (avgTime < 50) avgElem.className = 'metric-value warning';
+            else avgElem.className = 'metric-value bad';
+        }
+        
+        function addResult(time, error = false, operation = '') {
+            results.push({ time, error, operation, timestamp: Date.now() });
+            updateMetrics();
+            
+            
+            if (chart) {
+                chart.data.labels.push(results.length);
+                chart.data.datasets[0].data.push(time);
+                if (chart.data.labels.length > 100) {
+                    chart.data.labels.shift();
+                    chart.data.datasets[0].data.shift();
+                }
+                chart.update();
+            }
+            
+           
+            const table = document.getElementById('resultsTable');
+            const lastResults = results.slice(-20).reverse();
+            table.innerHTML = `
+                <table class="table table-dark table-sm">
+                    <thead><tr><th>#</th><th>Операция</th><th>Время (мс)</th><th>Статус</th></tr></thead>
+                    <tbody>
+                        ${lastResults.map((r, i) => `
+                            <tr>
+                                <td>${results.length - i}</td>
+                                <td>${r.operation || 'Операция'}</td>
+                                <td class="${r.time > 50 ? 'bad' : (r.time > 20 ? 'warning' : 'good')}">${r.time.toFixed(2)}</td>
+                                <td>${r.error ? '❌ Ошибка' : '✅ Успех'}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+        
+        async function runOperation(type, index) {
+            const start = performance.now();
+            let error = false;
+            let operationName = '';
+            
+            try {
+                switch(type) {
+                    case 'localStorage':
+                        operationName = 'localStorage запись/чтение';
+                        const key = `load_test_${index}`;
+                        localStorage.setItem(key, index.toString());
+                        const value = localStorage.getItem(key);
+                        if (value !== index.toString()) throw new Error('Не совпадает');
+                        localStorage.removeItem(key);
+                        break;
+                        
+                    case 'dom':
+                        operationName = 'DOM манипуляция';
+                        const div = document.createElement('div');
+                        div.id = `test_${index}`;
+                        div.innerText = index.toString();
+                        document.body.appendChild(div);
+                        document.body.removeChild(div);
+                        break;
+                        
+                    case 'mixed':
+                        operationName = 'Смешанная операция';
+                        
+                        let sum = 0;
+                        for (let i = 0; i < 100; i++) {
+                            sum += Math.sqrt(i);
+                        }
+                        localStorage.setItem(`mixed_${index}`, sum.toString());
+                        localStorage.removeItem(`mixed_${index}`);
+                        break;
+                        
+                    case 'stress':
+                        operationName = 'Стресс-операция';
+                        
+                        for (let i = 0; i < 10; i++) {
+                            localStorage.setItem(`stress_${index}_${i}`, i.toString());
+                        }
+                        for (let i = 0; i < 10; i++) {
+                            localStorage.removeItem(`stress_${index}_${i}`);
+                        }
+                        break;
+                }
+            } catch(e) {
+                error = true;
+                console.error(e);
+            }
+            
+            const end = performance.now();
+            addResult(end - start, error, operationName);
+            return end - start;
+        }
+        
+        async function runLoadTest() {
+            if (running) return;
+            
+            running = true;
+            results = [];
+            const iterations = parseInt(document.getElementById('iterations').value);
+            const delay = parseInt(document.getElementById('delay').value);
+            const testType = document.getElementById('testType').value;
+            
+            document.getElementById('startBtn').disabled = true;
+            document.getElementById('stopBtn').disabled = false;
+            document.getElementById('startBtn').innerHTML = '<span class="test-running">🏃‍♀️ Тест выполняется...</span>';
+            
+            if (chart) chart.data.labels = [], chart.data.datasets[0].data = [], chart.update();
+            
+            for (let i = 0; i < iterations && running; i++) {
+                await runOperation(testType, i);
+                if (delay > 0) await new Promise(r => setTimeout(r, delay));
+                
+                
+                const percent = (i / iterations) * 100;
+                
+            }
+            
+            running = false;
+            document.getElementById('startBtn').disabled = false;
+            document.getElementById('stopBtn').disabled = true;
+            document.getElementById('startBtn').innerHTML = '<i class="bi bi-play-fill"></i> Запустить нагрузочный тест';
+            
+            
+            const avgTime = results.reduce((a,b) => a + b.time, 0) / results.length;
+            const errorCount = results.filter(r => r.error).length;
+            const maxTime = Math.max(...results.map(r => r.time));
+            const minTime = Math.min(...results.map(r => r.time));
+            
+            logFinalResults({ avgTime, errorCount, maxTime, minTime, total: results.length });
+        }
+        
+        function logFinalResults(stats) {
+            const logDiv = document.getElementById('resultsTable');
+            logDiv.innerHTML += `
+                <div class="alert alert-info mt-3">
+                    <strong>📊 ИТОГИ НАГРУЗОЧНОГО ТЕСТА:</strong><br>
+                    • Всего операций: ${stats.total}<br>
+                    • Среднее время: ${stats.avgTime.toFixed(2)} мс<br>
+                    • Минимальное время: ${stats.minTime.toFixed(2)} мс<br>
+                    • Максимальное время: ${stats.maxTime.toFixed(2)} мс<br>
+                    • Ошибок: ${stats.errorCount} (${((stats.errorCount/stats.total)*100).toFixed(2)}%)<br>
+                    ${stats.avgTime < 20 ? '✅ Производительность отличная!' : (stats.avgTime < 100 ? '⚠️ Производительность средняя' : '❌ Требуется оптимизация')}
+                </div>
+            `;
+        }
+        
+        function stopTest() {
+            running = false;
+        }
+        
+        initChart();
+    </script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шаблон заявления в полицию - Тихая Гавань</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .editable-template {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            font-family: 'Times New Roman', serif;
+            line-height: 1.6;
+        }
+        .editable-template [contenteditable="true"] {
+            background: #f0f8ff;
+            padding: 5px;
+            border-radius: 8px;
+            outline: none;
+            border: 1px dashed #4a90b0;
+            min-width: 100px;
+            display: inline-block;
+        }
+        .editable-template [contenteditable="true"]:hover {
+            background: #e6f0fa;
+            border-color: #2c6e8a;
+        }
+        .toolbar {
+            background: #e6f0fa;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .btn-pdf {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+        }
+        .btn-pdf:hover {
+            background: #c82333;
+        }
+        .btn-word {
+            background: #1e6f3f;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+        }
+        .btn-word:hover {
+            background: #155a2e;
+        }
+        .btn-copy {
+            background: #4a90b0;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg custom-header fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">🕊️ Тихая Гавань</a>
+            <div class="ms-auto d-flex gap-2">
+                <button id="themeToggleBtn" class="btn btn-outline-light btn-sm"><i class="bi bi-moon-stars"></i></button>
+                <button id="blindModeBtn" class="btn btn-outline-light btn-sm"><i class="bi bi-textarea-t"></i></button>
+                <button id="emergencyExitBtn" class="btn btn-danger btn-sm"><i class="bi bi-x-octagon"></i> Выход</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 pt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="card p-4">
+                    <h3 class="text-center"><i class="bi bi-file-earmark-text"></i> Шаблон заявления в полицию</h3>
+                    <p class="text-center text-muted">📝 <strong>Нажмите на любой текст</strong>, чтобы отредактировать его под свою ситуацию</p>
+                    
+                    <div class="toolbar">
+                        <i class="bi bi-pencil-square"></i> <strong>Редактируемый шаблон</strong>
+                        <button id="copyBtn" class="btn-copy"><i class="bi bi-clipboard"></i> Копировать текст</button>
+                        <button id="downloadPdfBtn" class="btn-pdf"><i class="bi bi-file-pdf"></i> Скачать PDF</button>
+                        <button id="downloadDocBtn" class="btn-word"><i class="bi bi-file-word"></i> Скачать DOC</button>
+                        <button id="resetBtn" class="btn btn-secondary"><i class="bi bi-arrow-repeat"></i> Сбросить</button>
+                    </div>
+                    
+                    <div id="templateContent" class="editable-template">
+                        <p style="text-align: right;">
+                            Начальнику ОП № <span contenteditable="true" class="editable-field">___</span><br>
+                            от <span contenteditable="true" class="editable-field">_________________________</span><br>
+                            (ФИО полностью, можно указать псевдоним)<br>
+                            Проживающей по адресу: <span contenteditable="true" class="editable-field">_________________________</span><br>
+                            Телефон: <span contenteditable="true" class="editable-field">_________________________</span>
+                        </p>
+                        
+                        <p style="text-align: center; font-size: 1.2rem; font-weight: bold;">
+                            ЗАЯВЛЕНИЕ
+                        </p>
+                        
+                        <p>
+                            Прошу привлечь к ответственности гражданина(ку) 
+                            <span contenteditable="true" class="editable-field">_________________________</span><br>
+                            (ФИО насильника, если известно)<br>
+                            проживающего(ей) по адресу: 
+                            <span contenteditable="true" class="editable-field">_________________________</span>
+                        </p>
+                        
+                        <p>
+                            <strong>Обстоятельства дела:</strong><br>
+                            «<span contenteditable="true" class="editable-field">___</span>» 
+                            <span contenteditable="true" class="editable-field">__________</span> 20
+                            <span contenteditable="true" class="editable-field">__</span> г. в 
+                            <span contenteditable="true" class="editable-field">____</span> часов 
+                            <span contenteditable="true" class="editable-field">____</span> минут по адресу: 
+                            <span contenteditable="true" class="editable-field">_________________________</span><br>
+                            в отношении меня были совершены следующие противоправные действия:
+                        </p>
+                        
+                        <p contenteditable="true" style="background: #f0f8ff; padding: 10px; border-radius: 8px; min-height: 100px;">
+                            ████████████████████████████████████████████████████████████████████████████████
+                            (Опишите подробно, что произошло: удары, угрозы, оскорбления, запрет выходить из дома и т.д.)
+                            ████████████████████████████████████████████████████████████████████████████████
+                        </p>
+                        
+                        <p>
+                            Данные действия являются для меня угрозой жизни и здоровью. Ранее я неоднократно подвергалась:
+                        </p>
+                        
+                        <p>
+                            □ физическому насилию (побои, удары)<br>
+                            □ психологическому давлению (угрозы, оскорбления)<br>
+                            □ экономическому насилию (лишение денег, запрет работать)<br>
+                            □ сексуальному насилию
+                        </p>
+                        
+                        <p>
+                            <strong>Прошу:</strong><br>
+                            1. Принять меры в соответствии со ст. 116 УК РФ (побои) / ст. 119 УК РФ (угроза убийством).<br>
+                            2. Выдать направление на судебно-медицинское освидетельствование.<br>
+                            3. Вынести защитное предписание (запрет на приближение).<br>
+                            4. О принятом решении сообщить мне по указанному телефону.
+                        </p>
+                        
+                        <p>
+                            <strong>Доказательства, которые могу предоставить:</strong><br>
+                            □ Справка из травмпункта □ Аудио-/видеозаписи<br>
+                            □ Показания свидетелей (ФИО: <span contenteditable="true" class="editable-field">_________________________</span>)<br>
+                            □ Скриншоты переписки □ Фото побоев
+                        </p>
+                        
+                        <p style="text-align: right;">
+                            «<span contenteditable="true" class="editable-field">___</span>» 
+                            <span contenteditable="true" class="editable-field">__________</span> 20
+                            <span contenteditable="true" class="editable-field">__</span> г.
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            Подпись: <span contenteditable="true" class="editable-field">_______________</span>
+                        </p>
+                        
+                        <hr>
+                        <p class="text-muted small">
+                            <i class="bi bi-info-circle"></i> 
+                            <strong>Важно:</strong> После заполнения нажмите "Скачать PDF" — документ сохранится с вашими правками. 
+                            Вы можете распечатать его и подать в любое отделение полиции.
+                        </p>
+                    </div>
+                    
+                    <div class="alert alert-warning mt-3">
+                        <strong>⚠️ Памятка:</strong> После подачи заявления возьмите талон-уведомление. 
+                        Если заявление не принимают — пишите жалобу в прокуратуру или звоните на горячую линию МВД: 8-800-222-74-47.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Сохранение оригинального содержимого для сброса
+        let originalContent = '';
+        
+        function saveOriginalContent() {
+            originalContent = document.getElementById('templateContent').innerHTML;
+        }
+        
+        function resetTemplate() {
+            if (confirm('Сбросить все изменения?')) {
+                document.getElementById('templateContent').innerHTML = originalContent;
+                // Перепривязываем события к новым полям
+                attachEditableEvents();
+            }
+        }
+        
+        function attachEditableEvents() {
+            // Все поля уже имеют contenteditable="true"
+            document.querySelectorAll('.editable-field').forEach(field => {
+                field.addEventListener('blur', function() {
+                    console.log('Сохранено изменение');
+                });
+            });
+        }
+        
+        
+        document.getElementById('copyBtn').addEventListener('click', () => {
+            const text = document.getElementById('templateContent').innerText;
+            navigator.clipboard.writeText(text);
+            alert('✅ Текст скопирован в буфер обмена!');
+        });
+        
+        
+        document.getElementById('downloadPdfBtn').addEventListener('click', () => {
+            const element = document.getElementById('templateContent');
+            const opt = {
+                margin: [0.5, 0.5, 0.5, 0.5],
+                filename: `zayavlenie_v_policiyu_${Date.now()}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, letterRendering: true },
+                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(element).save();
+            alert('📄 PDF-файл скачан. Проверьте папку "Загрузки"');
+        });
+        
+       
+        document.getElementById('downloadDocBtn').addEventListener('click', () => {
+            const content = document.getElementById('templateContent').innerHTML;
+            const fullHtml = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Заявление в полицию</title>
+                    <style>
+                        body { font-family: 'Times New Roman', serif; padding: 40px; line-height: 1.6; }
+                        .editable-field { background: transparent; }
+                    </style>
+                </head>
+                <body>
+                    ${content}
+                </body>
+                </html>
+            `;
+            const blob = new Blob([fullHtml], { type: 'application/msword' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `zayavlenie_v_policiyu_${Date.now()}.doc`;
+            a.click();
+            alert('📄 DOC-файл скачан. Откройте в Microsoft Word для дальнейшего редактирования');
+        });
+        
+        
+        document.getElementById('resetBtn').addEventListener('click', resetTemplate);
+        
+        
+        saveOriginalContent();
+        attachEditableEvents();
+        
+       
+        setInterval(() => {
+            const currentContent = document.getElementById('templateContent').innerHTML;
+            localStorage.setItem('policeTemplateDraft', currentContent);
+        }, 3000);
+        
+        
+        const savedDraft = localStorage.getItem('policeTemplateDraft');
+        if (savedDraft && confirm('Обнаружен сохранённый черновик. Восстановить?')) {
+            document.getElementById('templateContent').innerHTML = savedDraft;
+            attachEditableEvents();
+        }
+    </script>
+</body>
+</html>

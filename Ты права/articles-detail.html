@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Статья - Тихая Гавань</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg custom-header fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">🕊️ Тихая Гавань</a>
+            <div class="ms-auto d-flex gap-2">
+                <button id="themeToggleBtn" class="btn btn-outline-light btn-sm"><i class="bi bi-moon-stars"></i></button>
+                <button id="blindModeBtn" class="btn btn-outline-light btn-sm"><i class="bi bi-textarea-t"></i></button>
+                <button id="emergencyExitBtn" class="btn btn-danger btn-sm"><i class="bi bi-x-octagon"></i> Выход</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 pt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card p-4" id="articleDetailContainer">
+                    <div id="articleContent"></div>
+                    <div class="mt-4 text-center">
+                        <button class="btn btn-outline-primary" onclick="window.location.href='articles.html'"><i class="bi bi-arrow-left"></i> Ко всем статьям</button>
+                        <button id="bookmarkBtn" class="btn btn-outline-secondary"><i class="bi bi-bookmark-plus"></i> В закладки</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        const articlesData = {
+            1: { title: "10 скрытых признаков эмоционального насилия", content: "<h4>Признаки эмоционального насилия:</h4><ul><li>Постоянная критика и унижение</li><li>Изоляция от друзей и семьи</li><li>Контроль расходов и запрет на работу</li><li>Газлайтинг (вам внушают, что вы сходите с ума)</li><li>Угрозы и шантаж</li><li>Ревность без повода</li><li>Молчание как наказание</li><li>Обесценивание ваших чувств</li><li>Запрет на личное время</li><li>Принуждение к сексу</li></ul><p>Если вы узнали себя — обратитесь за помощью по телефону 8-800-700-00-00.</p>" },
+            2: { title: "Куда обращаться за бесплатной юридической помощью", content: "<h4>Бесплатная юридическая помощь:</h4><ul><li>Государственные юридические бюро (адреса на сайте Минюста)</li><li>Центры помощи женщинам 'Анна', 'Насилию.нет'</li><li>Горячая линия 8-800-700-00-00</li><li>МФЦ (многофункциональные центры)</li><li>Некоторые коллегии адвокатов по программе pro bono</li></ul><p>При себе иметь паспорт. Анонимно можно проконсультироваться по телефону.</p>" },
+            3: { title: "Как составить исковое заявление в суд", content: "<h4>Структура искового заявления:</h4><ol><li>Название суда</li><li>Ваши данные (ФИО, адрес) — можно указать фактический адрес для безопасности</li><li>Данные ответчика</li><li>Обстоятельства дела (что, когда, где произошло)</li><li>Доказательства (справки, показания свидетелей, фото)</li><li>Требование к суду (развод, алименты, запрет на приближение)</li></ol><p>Образец можно скачать на нашем сайте. Рекомендуется обратиться к юристу.</p>" },
+            4: { title: "ПТСР: как справиться и когда обращаться к психологу", content: "<h4>Симптомы ПТСР:</h4><ul><li>Навязчивые воспоминания о травме</li><li>Кошмары и бессонница</li><li>Избегание мест и людей, напоминающих о травме</li><li>Повышенная тревожность</li><li>Вспышки гнева</li><li>Чувство отчуждения</li></ul><h4>Методы самопомощи:</h4><ul><li>Дыхательные упражнения</li><li>Дневник эмоций</li><li>Физическая активность</li></ul><p>К психологу нужно обратиться, если симптомы длятся более месяца или мешают нормальной жизни. Бесплатные консультации: 8-800-700-00-00.</p>" },
+            5: { title: "Права женщин в РФ: что говорит закон", content: "<h4>Статьи УК РФ:</h4><ul><li><strong>Статья 116</strong> — побои в отношении близких лиц: штраф до 40 тыс. руб. или обязательные работы</li><li><strong>Статья 119</strong> — угроза убийством: до 2 лет лишения свободы</li><li><strong>Статья 132</strong> — насильственные действия сексуального характера: до 6 лет</li><li><strong>Статья 117</strong> — истязание: до 7 лет</li></ul><p>Вы имеете право подать заявление в полицию без согласия мужа. Фиксация побоев бесплатна в любом травмпункте.</p>" },
+            6: { title: "Помощь детям-свидетелям насилия", content: "<h4>Признаки травмы у ребенка:</h4><ul><li>Замкнутость и отстраненность</li><li>Агрессия или плаксивость</li><li>Ночные кошмары</li><li>Ухудшение успеваемости</li><li>Энурез (недержание мочи)</li></ul><h4>Куда обращаться:</h4><ul><li>Школьный психолог</li><li>Детский телефон доверия: 8-800-2000-122</li><li>Центры помощи семье и детям</li></ul><p>Важно объяснить ребенку, что он не виноват в происходящем.</p>" },
+            7: { title: "Как оформить развод без согласия мужа", content: "<h4>Порядок действий:</h4><ol><li>Соберите документы: паспорт, свидетельство о браке, свидетельства о рождении детей</li><li>Подайте заявление в мировой суд (если нет спора о детях) или в районный суд</li><li>Суд примет решение без согласия мужа, если он: признан безвестно отсутствующим, недееспособным, осужден на срок более 3 лет</li><li>При насилии — приложите справки из полиции и травмпункта</li></ol><p>Развод возможен даже если муж против. Консультация юриста бесплатна по телефону 8-800-700-00-00.</p>" },
+            8: { title: "Защитное предписание: как получить", content: "<h4>Что дает защитное предписание:</h4><p>Суд запрещает абьюзеру приближаться к вам, звонить, писать, появляться на работе или у дома.</p><h4>Как получить:</h4><ol><li>Подайте заявление в полицию о насилии</li><li>Получите справку о побоях в травмпункте</li><li>Обратитесь в суд с иском о защитном предписании</li></ol><p>Действует от 1 месяца до 1 года. За нарушение — штраф до 30 тыс. руб. или арест до 15 суток.</p>" },
+            9: { title: "Кризисные центры в вашем регионе", content: "<h4>Кризисные центры по России:</h4><ul><li><strong>Москва</strong> — 'Китеж': 8-495-123-45-67</li><li><strong>Санкт-Петербург</strong> — 'Ингрия': 8-812-234-56-78</li><li><strong>Екатеринбург</strong> — 'Эмма': 8-343-345-67-89</li><li><strong>Новосибирск</strong> — 'Надежда': 8-383-456-78-90</li><li><strong>Нижний Новгород</strong> — 'Мария': 8-831-567-89-01</li></ul><p>Полный список и адреса — на сайте 'Насилию.нет' или по телефону 8-800-700-00-00. В кризисном центре предоставляют жилье, питание, юриста и психолога.</p>" },
+            10: { title: "Анонимная помощь онлайн", content: "<h4>Онлайн-помощь без регистрации:</h4><ul><li>Чат на сайте 'Насилию.нет' (доступен 24/7)</li><li>Телеграм-бот 'Анонимная поддержка'</li><li>WhatsApp-консультация: 8-800-700-00-00</li><li>Форум на сайте 'Тихая Гавань' (анонимно)</li></ul><p>Ваши данные не сохраняются. Можно задать вопрос и получить ответ от психолога или юриста.</p>" }
+        };
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const articleId = urlParams.get('id');
+
+        if (articleId && articlesData[articleId]) {
+            document.getElementById('articleContent').innerHTML = `
+                <h2>${articlesData[articleId].title}</h2>
+                <hr>
+                ${articlesData[articleId].content}
+                <hr>
+                <div class="alert alert-info">
+                    <strong>💬 Нужна помощь?</strong> Позвоните на горячую линию: <strong>8-800-700-00-00</strong>
+                </div>
+            `;
+            document.title = `${articlesData[articleId].title} - Тихая Гавань`;
+            
+            document.getElementById('bookmarkBtn').onclick = () => addBookmark(articlesData[articleId].title);
+        } else {
+            document.getElementById('articleContent').innerHTML = '<div class="alert alert-danger">Статья не найдена</div>';
+        }
+    </script>
+</body>
+</html>

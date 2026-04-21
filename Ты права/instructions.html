@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инструкции - Тихая Гавань</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg custom-header fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">🕊️ Тихая Гавань</a>
+            <div class="ms-auto d-flex gap-2">
+                <button id="themeToggleBtn" class="btn btn-outline-light btn-sm"><i class="bi bi-moon-stars"></i></button>
+                <button id="blindModeBtn" class="btn btn-outline-light btn-sm"><i class="bi bi-textarea-t"></i></button>
+                <button id="emergencyExitBtn" class="btn btn-danger btn-sm"><i class="bi bi-x-octagon"></i> Выход</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 pt-4">
+        <h1 class="mb-4"><i class="bi bi-list-check"></i> Инструкции для женщин</h1>
+        
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card instruction-card">
+                    <div class="card-body">
+                        <h4>Инструкция 1: Как безопасно собрать документы и уйти из дома</h4>
+                        <p>Пошаговый план действий при подготовке к уходу от абьюзера.</p>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#instModal1">Читать полностью</button>
+                        <button class="btn btn-outline-secondary" onclick="addBookmark('Инструкция 1')"><i class="bi bi-bookmark-plus"></i> В закладки</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card instruction-card">
+                    <div class="card-body">
+                        <h4>Инструкция 2: Куда звонить в экстренной ситуации</h4>
+                        <p>Список всех горячих линий и экстренных служб с описанием.</p>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#instModal2">Читать полностью</button>
+                        <button class="btn btn-outline-secondary" onclick="addBookmark('Инструкция 2')"><i class="bi bi-bookmark-plus"></i> В закладки</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card instruction-card">
+                    <div class="card-body">
+                        <h4>Инструкция 3: План действий при угрозе жизни</h4>
+                        <p>Что делать, если опасность неминуема прямо сейчас.</p>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#instModal3">Читать полностью</button>
+                        <button class="btn btn-outline-secondary" onclick="addBookmark('Инструкция 3')"><i class="bi bi-bookmark-plus"></i> В закладки</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card instruction-card">
+                    <div class="card-body">
+                        <h4>Инструкция 4: Как получить временное убежище</h4>
+                        <p>Информация о кризисных центрах и социальных гостиницах.</p>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#instModal4">Читать полностью</button>
+                        <button class="btn btn-outline-secondary" onclick="addBookmark('Инструкция 4')"><i class="bi bi-bookmark-plus"></i> В закладки</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="modal fade" id="instModal1" tabindex="-1">
+        <div class="modal-dialog modal-lg"><div class="modal-content"><div class="modal-header"><h5>Инструкция 1: Как безопасно собрать документы</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><ol><li>Сделайте копии всех важных документов (паспорт, свидетельства о рождении детей, документы на жилье, ИНН, СНИЛС).</li><li>Храните оригиналы у доверенного лица или в банковской ячейке.</li><li>Соберите "тревожный чемоданчик": сменная одежда, лекарства, наличные деньги, зарядка для телефона.</li><li>Заранее продумайте маршрут и место, куда вы можете уйти (родственники, друзья, кризисный центр).</li><li>Сохраните на телефоне номера экстренных служб и горячих линий.</li></ol></div></div></div>
+    </div>
+    <div class="modal fade" id="instModal2" tabindex="-1">
+        <div class="modal-dialog modal-lg"><div class="modal-content"><div class="modal-header"><h5>Инструкция 2: Куда звонить</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><ul><li><strong>Общероссийский телефон доверия:</strong> 8-800-700-00-00 (круглосуточно, анонимно)</li><li><strong>Полиция:</strong> 102 или 112</li><li><strong>Скорая помощь:</strong> 103</li><li><strong>МЧС:</strong> 101</li><li><strong>Центр помощи женщинам "Насилию.нет":</strong> 8-800-550-77-69</li><li><strong>Горячая линия для женщин:</strong> 8-800-700-00-00</li></ul></div></div></div>
+    </div>
+    <div class="modal fade" id="instModal3" tabindex="-1">
+        <div class="modal-dialog modal-lg"><div class="modal-content"><div class="modal-header"><h5>Инструкция 3: При угрозе жизни</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><ul><li>Немедленно покиньте помещение, если есть выход.</li><li>Если выхода нет — забаррикадируйтесь в комнате, где есть телефон.</li><li>Позвоните в полицию (102) и четко назовите адрес.</li><li>Привлеките внимание соседей (кричите, стучите по батареям).</li><li>Запомните приметы нападающего для заявления.</li><li>После того как опасность миновала — обратитесь в травмпункт для фиксации побоев.</li></ul></div></div></div>
+    </div>
+    <div class="modal fade" id="instModal4" tabindex="-1">
+        <div class="modal-dialog modal-lg"><div class="modal-content"><div class="modal-header"><h5>Инструкция 4: Временное убежище</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><ul><li>Кризисные центры предоставляют бесплатное проживание до 6 месяцев.</li><li>Вам помогут с документами, работой и юридической поддержкой.</li><li>Телефон для связи с социальным работником: 8-800-700-00-00 (добавочный 1)</li><li>Также можно обратиться в управление соцзащиты по месту жительства.</li><li>С собой возьмите паспорт, свидетельства о рождении детей, справки о побоях.</li></ul></div></div></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

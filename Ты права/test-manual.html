@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тестирование - Тихая Гавань</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #e6f0fa;
+            padding: 20px;
+        }
+        .test-card {
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .test-header {
+            background: #4a90b0;
+            color: white;
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+        .test-body {
+            padding: 20px;
+            display: none;
+        }
+        .test-body.show {
+            display: block;
+        }
+        .test-item {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .test-item:last-child {
+            border-bottom: none;
+        }
+        .status {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .status.pass {
+            background: #28a745;
+        }
+        .status.fail {
+            background: #dc3545;
+        }
+        .progress-bar-custom {
+            height: 10px;
+            background: #4a90b0;
+            border-radius: 5px;
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center mb-4"><i class="bi bi-clipboard-check"></i> Пользовательское тестирование</h1>
+        <p class="text-center text-muted mb-4">Нажимайте на кнопки, проверяйте работу сайта, отмечайте статус</p>
+        
+        <div class="progress mb-4">
+            <div id="mainProgress" class="progress-bar-custom" style="width: 0%"></div>
+        </div>
+        <p id="progressText" class="text-center">Выполнено 0 из 0 тестов</p>
+        
+        
+        <div class="test-card">
+            <div class="test-header" onclick="toggleTest(this)">
+                <i class="bi bi-person-circle"></i> 1. Личный кабинет (5 тестов)
+            </div>
+            <div class="test-body">
+                <div class="test-item"><div class="status" onclick="toggleStatus(this)"></div> Вход в ЛК с любым именем</div>
+                <div class="test-item"><div class="status" onclick="toggleStatus(this)"></div> Добавление закладки из инструкции</div>
+                <div class="test-item"><div class="status" onclick="toggleStatus(this)"></div> Отображение закладок в ЛК</div>
+                <div class="test-item"><div class="status" onclick="toggleStatus(this)"></div> Удаление закладки из ЛК</div>
+                <div class="test-item"><div class="status" onclick="toggleStatus(this)"></div> Выход из ЛК</div>
+            </div>
+        </div>
+        
+        <div class="test-card">
+            <div class="test-header" onclick="toggleTest(this)">
+                <i class="bi bi-list-check"></i> 2. Инструкции (4 теста)
+            </div>
+            <div class="test-body">
+                <div class="test-item"><div class="status" onclick="toggleStatus(this)"></div> Открытие инструкции 1 (модальное окно)</div>
+                <div class="test-item"><div class="status" onclick="toggleStatus(this)"></div> Открытие инструкции 2 (модальное окно)</div>
+                <div class="test-item"><div class="status" onclick="toggleStatus(this)"></div> Открытие инструкции 3 (модальное окно)</div>
+                <div class="test-item"><div class="status" onclick="toggleStatus(this)"></div> Открытие инструкции 4 (модальное окно)</div>
+            </div>
+        </div>
+        
+        <div class="test-card">
+            <div class="test-header" onclick="toggleTest(this)">
+                <i class="bi bi-newspaper"></i> 3. Статьи (4 теста)
+            </div>
+            <div class="test-body">
+                <div class="test-item"><div class="status" onclick="toggleStatus(this)"></div> Открытие любой статьи (модальное окно)</div>
+                <div class="test-item"><div class="status" onclick="toggleStatus(this)"></div> Кнопка "В закладки" на статье</div>
+                <div class="test-item"><div class="status" onclick="toggleStatus(this)"></div> Переход на articles-detail.html</div>
+                <div class="test-item"><div class="status" onclick="toggleStatus(this)"></div> Возврат к списку статей</div>
+            </div>
+        </div>
+        
+        <div class="test-card">
+            <div class="test-header" onclick="toggleTest(this)">
+                <i class="bi bi-chat-dots"></i> 4. Чат-бот (5 тестов)
+            </div>
+            <div class="test-body">
+                <div class="test-item"><div class="status" onclick="toggleStatus(this)"></div> Открытие чата (chat.html)</div>
+                <div class="test-item"><div class="status" onclick="toggleStatus(this)"></div> Отправка сообщения "куда звонить"</div>
+                <div class="test-item"><div class="status" onclick="toggleStatus(this)"></div> Отправка сообщения "как уйти"</div>
+                <div class="test-item"><div class="status" onclick="toggleStatus(this)"></div> Отправка сообщения "документы"</div>
+                <div class="test-item"><div class="status" onclick="toggleStatus(this)"></div> Работа быстрых кнопок чата</div>
+            </div>
+        </div>
+        
+        <div class="test-card">
+            <div class="test-header" onclick="toggleTest(this)">
+                <i class="bi bi-calculator-fill"></i> 5. Юридический блок (4 теста)
+            </div>
+            <div class="test-body">
+                <div class="test-item"><div class="status" onclick="toggleStatus(this)"></div> Калькулятор алиментов (расчёт)</div>
+                <div class="test-item"><div class="status" onclick="toggleStatus(this)"></div> Проверка на слежку (сканирование)</div>
+                <div class="test-item"><div class="status" onclick="toggleStatus(this)"></div> Скачивание шаблона заявления</div>
+                <div class="test-item"><div class="status" onclick="toggleStatus(this)"></div> Копирование шаблона заявления</div>
+            </div>
+        </div>
+        
+        <div class="test-card">
+            <div class="test-header" onclick="toggleTest(this)">
+                <i class="bi bi-moon-stars"></i> 6. Функции интерфейса (6 тестов)
+            </div>
+            <div class="test-body">
+                <div class="test-item"><div class="status" onclick="toggleStatus(this)"></div> Включение/выключение тёмной темы</div>
+                <div class="test-item"><div class="status" onclick="toggleStatus(this)"></div> Включение/выключение режима для слепых</div>
+                <div class="test-item"><div class="status" onclick="toggleStatus(this)"></div> Экстренная кнопка выхода (ведёт на Google)</div>
+                <div class="test-item"><div class="status" onclick="toggleStatus(this)"></div> SOS кнопка (показывает виджет)</div>
+                <div class="test-item"><div class="status" onclick="toggleStatus(this)"></div> Календарь (выбор даты, сохранение заметки)</div>
+                <div class="test-item"><div class="status" onclick="toggleStatus(this)"></div> Тесты (прохождение, результат)</div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-4">
+            <button class="btn btn-success" onclick="resetAllTests()"><i class="bi bi-arrow-repeat"></i> Сбросить все тесты</button>
+            <button class="btn btn-primary" onclick="exportResults()"><i class="bi bi-download"></i> Экспорт результатов</button>
+        </div>
+    </div>
+    
+    <script>
+        let totalTests = 0;
+        let passedTests = 0;
+        
+        function countTotalTests() {
+            totalTests = document.querySelectorAll('.test-item').length;
+            updateProgress();
+        }
+        
+        function updateProgress() {
+            const percent = (passedTests / totalTests) * 100;
+            document.getElementById('mainProgress').style.width = percent + '%';
+            document.getElementById('progressText').innerText = `Выполнено ${passedTests} из ${totalTests} тестов (${Math.round(percent)}%)`;
+        }
+        
+        function toggleStatus(element) {
+            element.classList.toggle('pass');
+            element.classList.remove('fail');
+            recalcPassed();
+        }
+        
+        function recalcPassed() {
+            passedTests = document.querySelectorAll('.status.pass').length;
+            updateProgress();
+        }
+        
+        function toggleTest(header) {
+            const body = header.nextElementSibling;
+            body.classList.toggle('show');
+        }
+        
+        function resetAllTests() {
+            document.querySelectorAll('.status').forEach(el => {
+                el.classList.remove('pass', 'fail');
+            });
+            passedTests = 0;
+            updateProgress();
+        }
+        
+        function exportResults() {
+            const results = [];
+            document.querySelectorAll('.test-item').forEach(item => {
+                const text = item.innerText.trim();
+                const status = item.querySelector('.status').classList.contains('pass') ? 'Пройден' : 'Не пройден';
+                results.push({ test: text, status: status });
+            });
+            const blob = new Blob([JSON.stringify(results, null, 2)], {type: 'application/json'});
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `test_results_${new Date().toISOString()}.json`;
+            a.click();
+            alert('Результаты экспортированы');
+        }
+        
+        countTotalTests();
+        
+        
+        function saveProgress() {
+            const statuses = [];
+            document.querySelectorAll('.status').forEach(el => {
+                statuses.push(el.classList.contains('pass'));
+            });
+            localStorage.setItem('testProgress', JSON.stringify(statuses));
+        }
+        
+        function loadProgress() {
+            const saved = localStorage.getItem('testProgress');
+            if (saved) {
+                const statuses = JSON.parse(saved);
+                document.querySelectorAll('.status').forEach((el, i) => {
+                    if (statuses[i]) {
+                        el.classList.add('pass');
+                    }
+                });
+                recalcPassed();
+            }
+        }
+        
+        setInterval(saveProgress, 1000);
+        loadProgress();
+    </script>
+</body>
+</html>

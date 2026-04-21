@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Библиотека - Тихая Гавань</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg custom-header fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">🕊️ Тихая Гавань</a>
+            <div class="ms-auto d-flex gap-2">
+                <button id="themeToggleBtn" class="btn btn-outline-light btn-sm"><i class="bi bi-moon-stars"></i></button>
+                <button id="blindModeBtn" class="btn btn-outline-light btn-sm"><i class="bi bi-textarea-t"></i></button>
+                <button id="emergencyExitBtn" class="btn btn-danger btn-sm"><i class="bi bi-x-octagon"></i> Выход</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 pt-4">
+        <h1 class="text-center mb-4"><i class="bi bi-book"></i> Феминистическая библиотека</h1>
+        <p class="text-center text-muted mb-5">15 книг о силе, стойкости и праве женщин на свободу</p>
+        
+        <div class="row" id="booksContainer"></div>
+        
+        <div class="text-center mt-5">
+            <a href="index.html" class="btn btn-outline-primary"><i class="bi bi-house"></i> На главную</a>
+            <a href="stories.html" class="btn btn-outline-secondary"><i class="bi bi-chat-dots"></i> Реальные истории</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        const books = [
+            { title: "Цветок пустыни", author: "Варис Дири", description: "Автобиография сомалийской модели, которая сбежала от принудительного брака и женского обрезания. Вдохновляющая история борьбы и свободы." },
+            { title: "Мне 10 лет и я разведена", author: "Делфин Миньон", description: "Реальные истории йеменских девочек, которых выдали замуж в детстве. Шокирующие свидетельства о борьбе за свои права." },
+            { title: "Рассказ служанки", author: "Маргарет Этвуд", description: "Классическая антиутопия о тоталитарном режиме, где женщины лишены всех прав. Острый феминистский роман-предупреждение." },
+            { title: "Мы должны быть собой", author: "Чимаманда Нгози Адичи", description: "Эссе о феминизме для нового поколения. Простым языком о том, как воспитывать дочерей и почему 'мы все должны быть феминистками'." },
+            { title: "Невидимые женщины", author: "Каролин Криадо Перес", description: "Как мир спроектирован для мужчин и игнорирует женщин. Данные о гендерном разрыве в медицине, образовании, городском планировании." },
+            { title: "Дневник Анны Франк", author: "Анна Франк", description: "История еврейской девочки, прятавшейся от нацистов. Символ стойкости, надежды и взросления в нечеловеческих условиях." },
+            { title: "Голодные игры", author: "Сьюзен Коллинз", description: "Аллегория о власти, сопротивлении и сильной героине, которая бросает вызов системе. Феминистское прочтение обязательного." },
+            { title: "О дивный новый мир", author: "Олдос Хаксли", description: "Антиутопия о гендерном равенстве в тоталитарном обществе. Феминистский анализ — как женщин лишают материнства и свободы выбора." },
+            { title: "Сильная женщина", author: "Мария Арбатова", description: "Сборник эссе о женской эмансипации в России. О насилии, абортах, одиночестве и праве быть счастливой." },
+            { title: "Женщина, у которой есть план", author: "Мэй Маск", description: "Автобиография модели и диетолога, матери Илона Маска. О том, как пережить абьюз, построить карьеру и не сломаться." },
+            { title: "Маленькие женщины", author: "Луиза Мэй Олкотт", description: "Классический роман о четырех сестрах, которые выбирают свои пути: карьера, искусство, семья — на равных с мужчинами." },
+            { title: "Беглянка", author: "Наталья Нестерова", description: "Роман о женщине, которая уходит от абьюзивного мужа и начинает жизнь с нуля. О страхе, преодолении и новой любви к себе." },
+            { title: "Красная Шапочка (современная версия)", author: "Сандра Беккер", description: "Феминистский пересказ сказки: девочка учится говорить 'нет', распознавать опасность и не бояться волков." },
+            { title: "Повесть о Золушке", author: "Камберли Томпсон", description: "Современная версия: Золушка не ждет принца, а спасает себя сама. О независимости и финансовой грамотности." },
+            { title: "Тихая Гавань", author: "Сборник историй выживших", description: "Реальные истории женщин, которые пережили домашнее насилие и нашли убежище. Анонимные свидетельства с комментариями психологов." }
+        ];
+        
+        function loadBooks() {
+            const container = document.getElementById('booksContainer');
+            books.forEach((book, index) => {
+                const col = document.createElement('div');
+                col.className = 'col-md-6 col-lg-4 mb-4';
+                col.innerHTML = `
+                    <div class="card h-100 book-card">
+                        <div class="card-body">
+                            <h5 class="card-title">📖 ${book.title}</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">${book.author}</h6>
+                            <p class="card-text small">${book.description}</p>
+                            <button class="btn btn-sm btn-outline-primary" onclick="addBookmark('${book.title} - ${book.author}')"><i class="bi bi-bookmark-plus"></i> В закладки</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(col);
+            });
+        }
+        
+        function addBookmark(item) {
+            let bookmarks = JSON.parse(localStorage.getItem('bookmarks') || '[]');
+            if (!bookmarks.includes(item)) {
+                bookmarks.push(item);
+                localStorage.setItem('bookmarks', JSON.stringify(bookmarks));
+                alert(`"${item}" добавлено в закладки ЛК`);
+            } else {
+                alert("Эта книга уже в закладках");
+            }
+        }
+        
+        loadBooks();
+    </script>
+</body>
+</html>

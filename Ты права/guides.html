@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Методички - Тихая Гавань</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg custom-header fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">🕊️ Тихая Гавань</a>
+            <div class="ms-auto d-flex gap-2">
+                <button id="themeToggleBtn" class="btn btn-outline-light btn-sm"><i class="bi bi-moon-stars"></i></button>
+                <button id="blindModeBtn" class="btn btn-outline-light btn-sm"><i class="bi bi-textarea-t"></i></button>
+                <button id="emergencyExitBtn" class="btn btn-danger btn-sm"><i class="bi bi-x-octagon"></i> Выход</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 pt-4">
+        <h1 class="text-center mb-4"><i class="bi bi-journal-bookmark-fill"></i> Методички и пособия</h1>
+        <p class="text-center text-muted mb-5">4 подробных руководства, которые помогут вам сориентироваться в сложной ситуации</p>
+        
+        <div class="row" id="guidesContainer"></div>
+    </div>
+
+   
+    <div class="modal fade" id="guideModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 id="guideModalTitle" class="modal-title"></h5>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div id="guideModalBody" class="modal-body"></div>
+                <div class="modal-footer">
+                    <button class="btn btn-success" id="downloadGuideBtn"><i class="bi bi-download"></i> Скачать PDF</button>
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        const guides = [
+            { title: "Психологическая самопомощь после травмы", content: "<h4>Как помочь себе после пережитого насилия</h4><ol><li><strong>Признайте свои чувства</strong> — гнев, страх, стыд — это нормально.</li><li><strong>Восстановите режим сна</strong> — спите не менее 7-8 часов.</li><li><strong>Практикуйте дыхательные упражнения</strong> (квадратное дыхание: вдох 4 сек — задержка 4 сек — выдох 4 сек — задержка 4 сек).</li><li><strong>Ведите дневник эмоций</strong> — выписывайте все, что чувствуете.</li><li><strong>Избегайте алкоголя и стимуляторов</strong> — они усугубляют тревогу.</li><li><strong>Найдите группу поддержки</strong> — общение с теми, кто пережил подобное, очень помогает.</li><li><strong>Обратитесь к психологу</strong> — бесплатные консультации по телефону 8-800-700-00-00.</li></ol>", type: "psychology" },
+            { title: "Юридическая защита и права женщин", content: "<h4>Ваши права и как их защитить</h4><ul><li><strong>Статья 116 УК РФ</strong> — побои в семье наказываются штрафом до 40 000 руб. или обязательными работами.</li><li><strong>Статья 119 УК РФ</strong> — угроза убийством — до 2 лет лишения свободы.</li><li><strong>Как подать заявление:</strong> идите в любое отделение полиции, напишите заявление, требуйте талон-уведомление.</li><li><strong>Защитное предписание:</strong> суд может запретить абьюзеру приближаться к вам.</li><li><strong>Бесплатная юридическая помощь:</strong> госюрбюро, центры помощи женщинам, горячая линия 8-800-700-00-00.</li></ul>", type: "legal" },
+            { title: "Финансовая независимость для начинающих", content: "<h4>Как стать финансово независимой</h4><ol><li><strong>Откройте отдельный банковский счет</strong> на свое имя (можно онлайн).</li><li><strong>Начните откладывать</strong> даже по 500 рублей в месяц — создайте 'подушку безопасности'.</li><li><strong>Найдите удаленную работу</strong> — фриланс, онлайн-помощник, копирайтинг.</li><li><strong>Повышайте квалификацию</strong> — бесплатные курсы на платформах Stepik, Нетология, Coursera.</li><li><strong>Оформите пособия</strong>, если у вас есть дети — обратитесь в соцзащиту.</li><li><strong>Не берите кредиты</strong> — это привязывает вас к абьюзеру.</li><li><strong>Изучайте финансовую грамотность</strong> — каналы на YouTube, книги.</li></ol>", type: "finance" },
+            { title: "Восстановление самооценки после насилия", content: "<h4>Как вернуть веру в себя</h4><ul><li><strong>Перестаньте винить себя</strong> — насилие всегда выбор агрессора.</li><li><strong>Каждый день говорите себе аффирмации:</strong> 'Я ценна', 'Я сильная', 'Я заслуживаю любви и уважения'.</li><li><strong>Заведите 'Дневник достижений'</strong> — записывайте даже маленькие победы.</li><li><strong>Окружите себя поддерживающими людьми</strong> — теми, кто верит в вас.</li><li><strong>Найдите хобби</strong> — творчество, спорт, рукоделие помогают восстановить связь с собой.</li><li><strong>Практикуйте заботу о себе</strong> — массаж, ванна, прогулки.</li><li><strong>Не сравнивайте себя с другими</strong> — у каждого свой путь восстановления.</li></ul>", type: "self-esteem" }
+        ];
+        
+        function loadGuides() {
+            const container = document.getElementById('guidesContainer');
+            guides.forEach((guide, index) => {
+                const col = document.createElement('div');
+                col.className = 'col-md-6 mb-4';
+                col.innerHTML = `
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">📘 ${guide.title}</h5>
+                            <p class="card-text small">${guide.content.substring(0, 150)}...</p>
+                            <button class="btn btn-primary" onclick="openGuide(${index})">Читать методичку</button>
+                            <button class="btn btn-outline-secondary" onclick="addBookmark('${guide.title}')"><i class="bi bi-bookmark-plus"></i> В закладки</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(col);
+            });
+        }
+        
+        let currentGuideIndex = null;
+        
+        function openGuide(index) {
+            currentGuideIndex = index;
+            const guide = guides[index];
+            document.getElementById('guideModalTitle').innerText = guide.title;
+            document.getElementById('guideModalBody').innerHTML = guide.content;
+            new bootstrap.Modal(document.getElementById('guideModal')).show();
+        }
+        
+        document.getElementById('downloadGuideBtn').addEventListener('click', function() {
+            if (currentGuideIndex !== null) {
+                const guide = guides[currentGuideIndex];
+                const blob = new Blob([guide.title + "\n\n" + guide.content.replace(/<[^>]*>/g, '')], {type: "text/plain"});
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = `metodichka_${guide.title.replace(/ /g, '_')}.txt`;
+                a.click();
+                alert("Методичка скачана. Сохраните её в безопасном месте.");
+            }
+        });
+        
+        loadGuides();
+        logActivity('Просмотр методичек');
+    </script>
+</body>
+</html>

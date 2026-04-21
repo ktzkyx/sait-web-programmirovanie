@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Помощь юриста - Тихая Гавань</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .lawyer-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        .lawyer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+        .rating-stars {
+            color: #ffc107;
+            font-size: 1.2rem;
+        }
+        .rating-number {
+            font-weight: bold;
+            color: #2c6e8a;
+        }
+        .lawyer-avatar {
+            width: 80px;
+            height: 80px;
+            background: #4a90b0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 15px;
+        }
+        .review-item {
+            background: #f0f8ff;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+        .review-item i {
+            color: #4a90b0;
+        }
+        .btn-consult {
+            background: #4a90b0;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+        .btn-consult:hover {
+            background: #2c6e8a;
+            transform: scale(1.02);
+        }
+        .badge-expert {
+            background: #e8f0fa;
+            color: #4a90b0;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg custom-header fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">🕊️ Тихая Гавань</a>
+            <div class="ms-auto d-flex gap-2">
+                <button id="themeToggleBtn" class="btn btn-outline-light btn-sm"><i class="bi bi-moon-stars"></i></button>
+                <button id="blindModeBtn" class="btn btn-outline-light btn-sm"><i class="bi bi-textarea-t"></i></button>
+                <button id="emergencyExitBtn" class="btn btn-danger btn-sm"><i class="bi bi-x-octagon"></i> Выход</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 pt-4">
+        <div class="text-center mb-4">
+            <h1><i class="bi bi-briefcase-fill"></i> Помощь юриста</h1>
+            <p class="text-muted">Специалисты по защите прав женщин, пострадавших от домашнего насилия</p>
+        </div>
+
+        <div class="alert alert-info text-center">
+            <i class="bi bi-info-circle"></i> Все юристы прошли проверку и имеют опыт работы с делами о домашнем насилии. Консультации анонимны и конфиденциальны.
+        </div>
+
+        
+        <div class="lawyer-card">
+            <div class="row">
+                <div class="col-md-2 text-center">
+                    <div class="lawyer-avatar mx-auto">
+                        <i class="bi bi-person-circle"></i>
+                    </div>
+                </div>
+                <div class="col-md-10">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap">
+                        <div>
+                            <h3>Анна Владимировна Соколова</h3>
+                            <div class="mb-2">
+                                <span class="badge-expert"><i class="bi bi-star-fill"></i> Ведущий юрист по семейным делам</span>
+                                <span class="badge-expert ms-2"><i class="bi bi-clock-history"></i> Стаж 12 лет</span>
+                            </div>
+                            <div class="rating-stars">
+                                ★★★★★ <span class="rating-number">4.9</span>
+                            </div>
+                        </div>
+                        <button class="btn-consult mt-2 mt-md-0" onclick="showLawyerModal(0)"><i class="bi bi-info-circle"></i> Подробнее</button>
+                    </div>
+                    <p class="mt-3">Специализируется на защите прав женщин в случаях домашнего насилия, помогает с оформлением защитных предписаний и разводом.</p>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="lawyer-card">
+            <div class="row">
+                <div class="col-md-2 text-center">
+                    <div class="lawyer-avatar mx-auto">
+                        <i class="bi bi-person-circle"></i>
+                    </div>
+                </div>
+                <div class="col-md-10">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap">
+                        <div>
+                            <h3>Екатерина Дмитриевна Морозова</h3>
+                            <div class="mb-2">
+                                <span class="badge-expert"><i class="bi bi-star-fill"></i> Адвокат по уголовным делам</span>
+                                <span class="badge-expert ms-2"><i class="bi bi-clock-history"></i> Стаж 8 лет</span>
+                            </div>
+                            <div class="rating-stars">
+                                ★★★★★ <span class="rating-number">4.8</span>
+                            </div>
+                        </div>
+                        <button class="btn-consult mt-2 mt-md-0" onclick="showLawyerModal(1)"><i class="bi bi-info-circle"></i> Подробнее</button>
+                    </div>
+                    <p class="mt-3">Помогает довести дела о побоях и угрозах до суда, консультирует по вопросам самозащиты и законности.</p>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="lawyer-card">
+            <div class="row">
+                <div class="col-md-2 text-center">
+                    <div class="lawyer-avatar mx-auto">
+                        <i class="bi bi-person-circle"></i>
+                    </div>
+                </div>
+                <div class="col-md-10">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap">
+                        <div>
+                            <h3>Мария Андреевна Лебедева</h3>
+                            <div class="mb-2">
+                                <span class="badge-expert"><i class="bi bi-star-fill"></i> Медиатор и семейный психолог</span>
+                                <span class="badge-expert ms-2"><i class="bi bi-clock-history"></i> Стаж 15 лет</span>
+                            </div>
+                            <div class="rating-stars">
+                                ★★★★★ <span class="rating-number">5.0</span>
+                            </div>
+                        </div>
+                        <button class="btn-consult mt-2 mt-md-0" onclick="showLawyerModal(2)"><i class="bi bi-info-circle"></i> Подробнее</button>
+                    </div>
+                    <p class="mt-3">Помогает с досудебным урегулированием, защитой детей-свидетелей насилия и восстановлением после развода.</p>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="lawyer-card">
+            <div class="row">
+                <div class="col-md-2 text-center">
+                    <div class="lawyer-avatar mx-auto">
+                        <i class="bi bi-person-circle"></i>
+                    </div>
+                </div>
+                <div class="col-md-10">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap">
+                        <div>
+                            <h3>Ольга Сергеевна Павлова</h3>
+                            <div class="mb-2">
+                                <span class="badge-expert"><i class="bi bi-star-fill"></i> Юрист по жилищным вопросам</span>
+                                <span class="badge-expert ms-2"><i class="bi bi-clock-history"></i> Стаж 10 лет</span>
+                            </div>
+                            <div class="rating-stars">
+                                ★★★★★ <span class="rating-number">4.7</span>
+                            </div>
+                        </div>
+                        <button class="btn-consult mt-2 mt-md-0" onclick="showLawyerModal(3)"><i class="bi bi-info-circle"></i> Подробнее</button>
+                    </div>
+                    <p class="mt-3">Помогает с разделом имущества, выселением абьюзера и получением временного жилья в кризисных центрах.</p>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="lawyer-card">
+            <div class="row">
+                <div class="col-md-2 text-center">
+                    <div class="lawyer-avatar mx-auto">
+                        <i class="bi bi-person-circle"></i>
+                    </div>
+                </div>
+                <div class="col-md-10">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap">
+                        <div>
+                            <h3>Татьяна Игоревна Волкова</h3>
+                            <div class="mb-2">
+                                <span class="badge-expert"><i class="bi bi-star-fill"></i> Адвокат по правам женщин</span>
+                                <span class="badge-expert ms-2"><i class="bi bi-clock-history"></i> Стаж 20 лет</span>
+                            </div>
+                            <div class="rating-stars">
+                                ★★★★★ <span class="rating-number">4.9</span>
+                            </div>
+                        </div>
+                        <button class="btn-consult mt-2 mt-md-0" onclick="showLawyerModal(4)"><i class="bi bi-info-circle"></i> Подробнее</button>
+                    </div>
+                    <p class="mt-3">Специализируется на сложных делах, связанных с насилием, помогает собрать доказательную базу и представить в суде.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="modal fade" id="lawyerModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="lawyerModalTitle">Информация о юристе</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div id="lawyerModalBody" class="modal-body"></div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" onclick="requestConsultation()"><i class="bi bi-chat-dots"></i> Записаться на консультацию</button>
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer mt-5 py-3 text-center">
+        <p class="mb-0">🕊️ Тихая Гавань — юридическая поддержка 24/7</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        const lawyers = [
+            {
+                name: "Анна Владимировна Соколова",
+                experience: "12 лет",
+                specialization: "Семейное право, защита от домашнего насилия, защитные предписания",
+                education: "МГУ им. Ломоносова, юридический факультет, красный диплом",
+                rating: 4.9,
+                reviews: [
+                    "Помогла мне оформить защитное предписание за 2 дня. Очень чуткий и профессиональный юрист! — Анонимно",
+                    "Спасибо Анне за поддержку в суде. Выиграли дело о разводе и разделе имущества. — Елена",
+                    "Объяснила все мои права простым языком. Теперь знаю, что делать. — Мария"
+                ],
+                contact: "+7 (495) 123-45-67",
+                price: "Первая консультация — бесплатно"
+            },
+            {
+                name: "Екатерина Дмитриевна Морозова",
+                experience: "8 лет",
+                specialization: "Уголовное право, дела о побоях и угрозах, самозащита",
+                education: "СПбГУ, юридический факультет",
+                rating: 4.8,
+                reviews: [
+                    "Екатерина помогла мне собрать доказательства и подать заявление в полицию. Дело сдвинулось с мертвой точки! — Анонимно",
+                    "Очень грамотный адвокат, выиграла дело об угрозе убийством. — Ольга",
+                    "Спасибо за консультацию по самозащите. Теперь я знаю свои права. — Ирина"
+                ],
+                contact: "+7 (812) 234-56-78",
+                price: "Консультация — 1500 руб."
+            },
+            {
+                name: "Мария Андреевна Лебедева",
+                experience: "15 лет",
+                specialization: "Медиация, психологическая поддержка, защита детей",
+                education: "ВШЭ, факультет права и психологии",
+                rating: 5.0,
+                reviews: [
+                    "Мария помогла мне не только юридически, но и морально. Я перестала бояться. — Анонимно",
+                    "Огромное спасибо за помощь с моим сыном, который был свидетелем насилия. — Наталья",
+                    "Лучший специалист, к которому я обращалась. Рекомендую всем! — Светлана"
+                ],
+                contact: "+7 (495) 345-67-89",
+                price: "Консультация — 2000 руб."
+            },
+            {
+                name: "Ольга Сергеевна Павлова",
+                experience: "10 лет",
+                specialization: "Жилищное право, раздел имущества, выселение",
+                education: "РУДН, юридический факультет",
+                rating: 4.7,
+                reviews: [
+                    "Помогла мне выселить бывшего мужа из квартиры. Сделала всё быстро и законно. — Анонимно",
+                    "Ольга помогла с оформлением временного жилья в кризисном центре. — Татьяна",
+                    "Грамотный специалист, всегда на связи. — Анна"
+                ],
+                contact: "+7 (495) 456-78-90",
+                price: "Консультация — 1000 руб."
+            },
+            {
+                name: "Татьяна Игоревна Волкова",
+                experience: "20 лет",
+                specialization: "Сложные дела о насилии, доказательная база, судебное представительство",
+                education: "МГЮА им. Кутафина",
+                rating: 4.9,
+                reviews: [
+                    "Татьяна Игоревна — настоящий профессионал. Выиграла дело, которое считалось безнадежным. — Анонимно",
+                    "Огромная благодарность за помощь в сборе доказательств. — Екатерина",
+                    "Самый опытный юрист из всех, к кому я обращалась. — Марина"
+                ],
+                contact: "+7 (495) 567-89-01",
+                price: "Консультация — 2500 руб."
+            }
+        ];
+
+        function showLawyerModal(index) {
+            const lawyer = lawyers[index];
+            const modalBody = document.getElementById('lawyerModalBody');
+            document.getElementById('lawyerModalTitle').innerText = lawyer.name;
+            
+            let reviewsHtml = '';
+            lawyer.reviews.forEach(review => {
+                reviewsHtml += `<div class="review-item"><i class="bi bi-chat-quote"></i> "${review}"</div>`;
+            });
+            
+            modalBody.innerHTML = `
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong><i class="bi bi-briefcase"></i> Специализация:</strong> ${lawyer.specialization}</p>
+                        <p><strong><i class="bi bi-clock-history"></i> Стаж работы:</strong> ${lawyer.experience}</p>
+                        <p><strong><i class="bi bi-mortarboard"></i> Образование:</strong> ${lawyer.education}</p>
+                        <p><strong><i class="bi bi-star-fill text-warning"></i> Рейтинг:</strong> ${lawyer.rating} / 5.0</p>
+                        <p><strong><i class="bi bi-telephone"></i> Контакт:</strong> ${lawyer.contact}</p>
+                        <p><strong><i class="bi bi-currency-ruble"></i> Стоимость:</strong> ${lawyer.price}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6><i class="bi bi-chat-dots"></i> Анонимные отзывы пострадавших:</h6>
+                        ${reviewsHtml}
+                    </div>
+                </div>
+            `;
+            
+            new bootstrap.Modal(document.getElementById('lawyerModal')).show();
+        }
+        
+        function requestConsultation() {
+            alert("📞 Заявка на консультацию отправлена. С вами свяжутся в течение 15 минут.\n\nГорячая линия: 8-800-700-00-00");
+        }
+    </script>
+</body>
+</html>

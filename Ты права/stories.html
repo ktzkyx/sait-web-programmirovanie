@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Реальные истории - Тихая Гавань</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg custom-header fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">🕊️ Тихая Гавань</a>
+            <div class="ms-auto d-flex gap-2">
+                <button id="themeToggleBtn" class="btn btn-outline-light btn-sm"><i class="bi bi-moon-stars"></i></button>
+                <button id="blindModeBtn" class="btn btn-outline-light btn-sm"><i class="bi bi-textarea-t"></i></button>
+                <button id="emergencyExitBtn" class="btn btn-danger btn-sm"><i class="bi bi-x-octagon"></i> Выход</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 pt-4">
+        <h1 class="text-center mb-4"><i class="bi bi-chat-dots-fill"></i> Реальные истории женщин</h1>
+        <p class="text-center text-muted mb-5">12 анонимных свидетельств тех, кто пережил домашнее насилие и смог начать новую жизнь</p>
+        
+        <div class="row" id="storiesContainer"></div>
+        
+        <div class="text-center mt-5">
+            <a href="index.html" class="btn btn-outline-primary"><i class="bi bi-house"></i> На главную</a>
+            <a href="chat.html" class="btn btn-primary"><i class="bi bi-chat-dots"></i> Поговорить с поддержкой</a>
+        </div>
+    </div>
+
+    
+    <div class="modal fade" id="storyModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 id="storyModalTitle" class="modal-title"></h5>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div id="storyModalBody" class="modal-body"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        const stories = [
+            { name: "Анна, 34 года", short: "Я смогла уйти после 5 лет абьюза. Муж контролировал каждый мой шаг...", full: "<p>Я смогла уйти после 5 лет абьюза. Муж контролировал каждый мой шаг: проверял телефон, не давал работать, бил. Однажды я поняла, что моя дочь начинает бояться отца. Это стало последней каплей. Я собрала документы, когда он ушел на работу, и уехала к маме в другой город. Подала на развод и получила защитное предписание. Сейчас я работаю, дочь ходит в хорошую школу, и мы свободны. Главное — не бояться просить о помощи.</p><hr><p class='text-muted'>*Имя изменено по просьбе героини</p>" },
+            { name: "Елена, 29 лет", short: "Кризисный центр дал мне крышу над головой и веру в себя...", full: "<p>Кризисный центр дал мне крышу над головой и веру в себя. Я пришла туда с одним пакетом вещей и дочкой на руках. Мне помогли с документами, дали бесплатного юриста. Я прошла психотерапию и поняла, что я не виновата. Сейчас я работаю администратором в том же центре и помогаю другим женщинам. Никогда не поздно начать новую жизнь.</p>" },
+            { name: "Марина, 41 год", short: "Подала заявление в полицию, и его наказали. Я не молчала...", full: "<p>Подала заявление в полицию, и его наказали. Он угрожал мне ножом, я вызвала полицию. Соседи слышали крики и подтвердили мои слова. Муж получил 1 год условно и запрет приближаться ко мне на 500 метров. Я боялась, что никто не поверит, но поверили. Не молчите — это единственный способ остановить насилие.</p>" },
+            { name: "Светлана, 26 лет", short: "Главное — не бояться говорить. Подруги спасли меня...", full: "<p>Главное — не бояться говорить. Я долго скрывала, что меня бьют. Однажды подруга заметила синяки и просто сказала: 'Ты можешь пожить у меня'. Я осталась у нее на месяц, собралась с силами и подала на развод. Сейчас у меня новый парень, который ни разу не повысил на меня голос. Поддержка близких — это спасение.</p>" },
+            { name: "Ольга, 38 лет", short: "Муж запрещал работать и выходить из дома. Я сбежала через балкон...", full: "<p>Муж запрещал работать и выходить из дома. Я была как в тюрьме. Однажды ночью, когда он уснул, я спустилась по веревке с балкона второго этажа. Пробежала 5 километров до автовокзала. Уехала в неизвестном направлении. Сейчас живу в другом городе, работаю удаленно. Страшно было, но свобода того стоила.</p>" },
+            { name: "Наталья, 45 лет", short: "Теперь я психолог и помогаю другим выходить из ада...", full: "<p>Я пережила 10 лет насилия. После развода пошла учиться на психолога. Теперь я веду группы поддержки для женщин в кризисном центре. Я вижу их глаза — те же, что были у меня. Мы вместе плачем, смеемся и строим планы. Каждая из них может выйти. И вы тоже.</p>" },
+            { name: "Ирина, 33 года", short: "Терапия изменила мою жизнь. Я перестала винить себя...", full: "<p>Долгое время я думала, что сама виновата, что меня бьют. Терапия помогла мне понять: насилие — это выбор агрессора, а не жертвы. Я перестала винить себя, восстановила самооценку. Сейчас у меня здоровые отношения с мужчиной, который меня уважает. Если вы чувствуете вину — это следствие газлайтинга, обратитесь к психологу.</p>" },
+            { name: "Кристина, 30 лет", short: "Уехала в другой город и начала жизнь с нуля...", full: "<p>Уехала в другой город, сменила номер телефона, удалила соцсети. Никто из знакомых не знает, где я. Устроилась на работу официанткой, сняла комнату. Страшно, одиноко, но безопасно. Спустя год я чувствую, что оживаю. Никакие деньги и 'стабильность' не стоят вашей жизни.</p>" },
+            { name: "Валерия, 27 лет", short: "Оформила судебный запрет на приближение. Он нарушил — и сел...", full: "<p>Оформила судебный запрет на приближение. Он нарушил его трижды — приходил к дому, звонил. Я вызывала полицию каждый раз. На третий раз его арестовали на 15 суток. После этого он отстал. Не бойтесь использовать закон — он на вашей стороне.</p>" },
+            { name: "Татьяна, 52 года", short: "Дети стали моей опорой. Они сказали: 'Мама, мы с тобой'...", full: "<p>Мои дети — подростки — сказали: 'Мама, мы с тобой, уходим'. Мы собрали вещи втроем и уехали. Сейчас снимаем квартиру, я работаю, дети учатся. Мы стали гораздо ближе. Если у вас есть дети — они ваша сила. Не оставайтесь ради 'полной семьи' — полная семья не должна быть несчастной.</p>" },
+            { name: "Юлия, 36 лет", short: "Я победила страх. Позвонила на горячую линию — и меня направили...", full: "<p>Я боялась звонить на горячую линию неделями. Когда набрала — трубку взяла добрая женщина. Она просто слушала, не перебивала. Сказала: 'Вы не одна'. Мне дали адрес центра, где мне помогли с жильем и юристом. Тот первый звонок изменил все. Пожалуйста, звоните.</p>" },
+            { name: "Алиса, 24 года", short: "Начала новую жизнь. Сейчас я счастлива и свободна...", full: "<p>Мне было 19, когда я вышла замуж. В 22 — поняла, что живу в аду. Ушла с одним рюкзаком. Два года восстанавливалась: работала на двух работах, училась, ходила к психологу. Сейчас мне 24, у меня своя маленькая студия, любимая работа и кот. Я счастлива. Вы тоже можете.</p>" }
+        ];
+        
+        function loadStories() {
+            const container = document.getElementById('storiesContainer');
+            stories.forEach((story, index) => {
+                const col = document.createElement('div');
+                col.className = 'col-md-6 col-lg-4 mb-4';
+                col.innerHTML = `
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="bi bi-person-circle"></i> ${story.name}</h5>
+                            <p class="card-text">${story.short}</p>
+                            <button class="btn btn-sm btn-primary" onclick="openStory(${index})">Читать полностью <i class="bi bi-arrow-right"></i></button>
+                            <button class="btn btn-sm btn-outline-secondary" onclick="addBookmark('История: ${story.name}')"><i class="bi bi-bookmark-plus"></i></button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(col);
+            });
+        }
+        
+        function openStory(index) {
+            const story = stories[index];
+            document.getElementById('storyModalTitle').innerText = story.name;
+            document.getElementById('storyModalBody').innerHTML = story.full;
+            new bootstrap.Modal(document.getElementById('storyModal')).show();
+        }
+        
+        loadStories();
+        logActivity('Просмотр реальных историй');
+    </script>
+</body>
+</html>

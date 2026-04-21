@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Видеоуроки - Тихая Гавань</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg custom-header fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">🕊️ Тихая Гавань</a>
+            <div class="ms-auto d-flex gap-2">
+                <button id="themeToggleBtn" class="btn btn-outline-light btn-sm"><i class="bi bi-moon-stars"></i></button>
+                <button id="blindModeBtn" class="btn btn-outline-light btn-sm"><i class="bi bi-textarea-t"></i></button>
+                <button id="emergencyExitBtn" class="btn btn-danger btn-sm"><i class="bi bi-x-octagon"></i> Выход</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 pt-4">
+        <h1 class="text-center mb-4"><i class="bi bi-play-circle-fill"></i> Образовательные видеоуроки</h1>
+        <p class="text-center text-muted mb-5">5 полезных видео о безопасности, юридической помощи и психологии</p>
+        
+        <div class="row" id="videosContainer"></div>
+        
+        <div class="text-center mt-5">
+            <a href="index.html" class="btn btn-outline-primary"><i class="bi bi-house"></i> На главную</a>
+            <a href="stories.html" class="btn btn-outline-secondary"><i class="bi bi-chat-dots"></i> Реальные истории</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        const videos = [
+            { title: "Как распознать абьюзивные отношения", description: "Психолог рассказывает о 10 признаках токсичных отношений", embed: "https://www.youtube.com/embed/dQw4w9WgXcQ" },
+            { title: "Юридическая консультация: права женщин", description: "Адвокат объясняет, как подать заявление в полицию", embed: "https://www.youtube.com/embed/dQw4w9WgXcQ" },
+            { title: "Психология восстановления после насилия", description: "Как справиться с ПТСР и вернуть самооценку", embed: "https://www.youtube.com/embed/dQw4w9WgXcQ" },
+            { title: "Экономическая безопасность для женщин", description: "Как стать финансово независимой и уйти от абьюзера", embed: "https://www.youtube.com/embed/dQw4w9WgXcQ" },
+            { title: "Самозащита и закон", description: "Что разрешено законом при защите себя и детей", embed: "https://www.youtube.com/embed/dQw4w9WgXcQ" }
+        ];
+        
+        function loadVideos() {
+            const container = document.getElementById('videosContainer');
+            videos.forEach((video, index) => {
+                const col = document.createElement('div');
+                col.className = 'col-md-6 col-lg-4 mb-4';
+                col.innerHTML = `
+                    <div class="card h-100">
+                        <div class="ratio ratio-16x9">
+                            <iframe src="${video.embed}" title="${video.title}" allowfullscreen></iframe>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">${video.title}</h5>
+                            <p class="card-text small">${video.description}</p>
+                            <button class="btn btn-sm btn-outline-primary" onclick="addBookmark('${video.title}')"><i class="bi bi-bookmark-plus"></i> В закладки</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(col);
+            });
+        }
+        
+        loadVideos();
+        logActivity('Просмотр видеоуроков');
+    </script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тесты - Тихая Гавань</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg custom-header fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">🕊️ Тихая Гавань</a>
+            <div class="ms-auto d-flex gap-2">
+                <button id="themeToggleBtn" class="btn btn-outline-light btn-sm"><i class="bi bi-moon-stars"></i></button>
+                <button id="blindModeBtn" class="btn btn-outline-light btn-sm"><i class="bi bi-textarea-t"></i></button>
+                <button id="emergencyExitBtn" class="btn btn-danger btn-sm"><i class="bi bi-x-octagon"></i> Выход</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 pt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card p-4">
+                    <h3 class="text-center"><i class="bi bi-question-circle-fill"></i> Тесты: Подвергаетесь ли вы насилию?</h3>
+                    <p class="text-center text-muted">Ответьте честно на вопросы. Результат поможет понять вашу ситуацию.</p>
+                    <hr>
+                    
+                    <div id="testContainer"></div>
+                    
+                    <div id="resultContainer" class="mt-4 d-none"></div>
+                    
+                    <div class="mt-4 text-center">
+                        <button id="resetTestsBtn" class="btn btn-outline-secondary" onclick="resetTests()"><i class="bi bi-arrow-repeat"></i> Пройти заново</button>
+                        <a href="chat.html" class="btn btn-primary"><i class="bi bi-chat-dots"></i> Поговорить с поддержкой</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        const tests = [
+            {
+                id: 1,
+                question: "Ваш партнер контролирует ваши звонки, сообщения или соцсети?",
+                options: ["Никогда", "Иногда", "Часто", "Постоянно"],
+                scores: [0, 1, 2, 3]
+            },
+            {
+                id: 2,
+                question: "Вы боитесь выражать свое мнение дома из-за реакции партнера?",
+                options: ["Нет, не боюсь", "Иногда боюсь", "Часто боюсь", "Всегда боюсь"],
+                scores: [0, 1, 2, 3]
+            },
+            {
+                id: 3,
+                question: "Партнер когда-либо применял к вам физическую силу (толкал, бил, держал)?",
+                options: ["Никогда", "1-2 раза", "Несколько раз", "Регулярно"],
+                scores: [0, 1, 2, 3]
+            },
+            {
+                id: 4,
+                question: "Партнер оскорбляет вас, унижает или высмеивает при людях или наедине?",
+                options: ["Никогда", "Редко", "Часто", "Постоянно"],
+                scores: [0, 1, 2, 3]
+            },
+            {
+                id: 5,
+                question: "Вам запрещают работать, учиться или встречаться с друзьями/родственниками?",
+                options: ["Нет", "Редко", "Часто", "Постоянно"],
+                scores: [0, 1, 2, 3]
+            },
+            {
+                id: 6,
+                question: "Партнер угрожал вам или вашим близким?",
+                options: ["Никогда", "Один раз", "Несколько раз", "Регулярно"],
+                scores: [0, 1, 2, 3]
+            },
+            {
+                id: 7,
+                question: "Вы чувствуете, что ходите 'по яичной скорлупе' дома?",
+                options: ["Нет", "Иногда", "Часто", "Всегда"],
+                scores: [0, 1, 2, 3]
+            },
+            {
+                id: 8,
+                question: "Партнер контролирует ваши финансы (забирает зарплату, не дает тратить)?",
+                options: ["Нет", "Частично", "В основном да", "Полностью контролирует"],
+                scores: [0, 1, 2, 3]
+            }
+        ];
+        
+        let currentTestIndex = 0;
+        let answers = [];
+        
+        function renderTest() {
+            if (currentTestIndex >= tests.length) {
+                showResults();
+                return;
+            }
+            
+            const test = tests[currentTestIndex];
+            let optionsHtml = '';
+            test.options.forEach((opt, idx) => {
+                optionsHtml += `<button class="btn btn-outline-primary m-1" onclick="answerQuestion(${idx})">${opt}</button>`;
+            });
+            
+            document.getElementById('testContainer').innerHTML = `
+                <div class="progress mb-3">
+                    <div class="progress-bar" style="width: ${(currentTestIndex/tests.length)*100}%">${currentTestIndex+1}/${tests.length}</div>
+                </div>
+                <h5>Вопрос ${currentTestIndex+1}: ${test.question}</h5>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    ${optionsHtml}
+                </div>
+            `;
+        }
+        
+        function answerQuestion(optionIndex) {
+            answers.push({
+                questionId: tests[currentTestIndex].id,
+                score: tests[currentTestIndex].scores[optionIndex]
+            });
+            currentTestIndex++;
+            renderTest();
+        }
+        
+        function showResults() {
+            let totalScore = answers.reduce((sum, a) => sum + a.score, 0);
+            let maxScore = tests.reduce((sum, t) => sum + Math.max(...t.scores), 0);
+            let percentage = Math.round((totalScore / maxScore) * 100);
+            
+            let verdict = '';
+            let color = '';
+            let recommendation = '';
+            
+            if (percentage < 20) {
+                verdict = "Низкий риск. Ваши отношения выглядят безопасными.";
+                color = "success";
+                recommendation = "Продолжайте заботиться о себе и поддерживать здоровые границы.";
+            } else if (percentage < 40) {
+                verdict = "Средний риск. Есть признаки психологического давления.";
+                color = "warning";
+                recommendation = "Рекомендуем проконсультироваться с психологом и внимательнее следить за ситуацией.";
+            } else if (percentage < 70) {
+                verdict = "Высокий риск. Вы подвергаетесь эмоциональному/психологическому насилию.";
+                color = "danger";
+                recommendation = "Вам нужна поддержка. Позвоните на горячую линию 8-800-700-00-00 и составьте план безопасности.";
+            } else {
+                verdict = "Критический риск. Вы находитесь в опасных отношениях с физическим или тяжелым психологическим насилием.";
+                color = "danger";
+                recommendation = "НЕМЕДЛЕННО обратитесь за помощью! Позвоните 102 или 8-800-700-00-00. Подготовьте 'тревожный чемодан' и план ухода.";
+            }
+            
+            document.getElementById('resultContainer').innerHTML = `
+                <div class="alert alert-${color}">
+                    <h5>📊 Ваш результат: ${percentage}%</h5>
+                    <p><strong>${verdict}</strong></p>
+                    <p>${recommendation}</p>
+                    <hr>
+                    <p class="small">*Тест основан на международных методиках выявления домашнего насилия.</p>
+                </div>
+                <div class="text-center mt-3">
+                    <button class="btn btn-primary" onclick="window.location.href='chat.html'">💬 Поговорить с психологом</button>
+                    <button class="btn btn-danger" onclick="window.location.href='police-template.html'">📝 Скачать шаблон заявления</button>
+                </div>
+            `;
+            document.getElementById('resultContainer').classList.remove('d-none');
+            document.getElementById('testContainer').innerHTML = '<div class="alert alert-info">✅ Тесты пройдены. Результат ниже.</div>';
+        }
+        
+        function resetTests() {
+            currentTestIndex = 0;
+            answers = [];
+            document.getElementById('resultContainer').classList.add('d-none');
+            renderTest();
+        }
+        
+        renderTest();
+    </script>
+</body>
+</html>

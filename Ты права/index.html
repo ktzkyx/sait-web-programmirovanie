@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тихая Гавань - Портал поддержки женщин</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+    <div id="panicWidget" class="panic-widget d-none">
+        <div class="panic-content">
+            <h5><i class="bi bi-exclamation-triangle-fill"></i> Экстренная помощь</h5>
+            <p>Горячая линия: <strong>8-800-700-00-00</strong> (круглосуточно)</p>
+            <p>МЧС: 101 | Полиция: 102 | Скорая: 103</p>
+            <a href="police-template.html" class="btn btn-primary btn-sm">Шаблон заявления в полицию</a>
+            <button class="btn btn-sm btn-light mt-2" onclick="closePanicWidget()">Закрыть</button>
+        </div>
+    </div>
+
+    
+    <nav class="navbar navbar-expand-lg custom-header fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">🕊️ Тихая Гавань</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="profile.html"><i class="bi bi-person-circle"></i> ЛК</a></li>
+                    <li class="nav-item"><a class="nav-link" href="instructions.html"><i class="bi bi-list-check"></i> Инструкции</a></li>
+                    <li class="nav-item"><a class="nav-link" href="guides.html"><i class="bi bi-journal-bookmark-fill"></i> Методички</a></li>
+                    <li class="nav-item"><a class="nav-link" href="articles.html"><i class="bi bi-newspaper"></i> Статьи</a></li>
+                    <li class="nav-item"><a class="nav-link" href="videos.html"><i class="bi bi-play-circle"></i> Видеоуроки</a></li>
+                    <li class="nav-item"><a class="nav-link" href="stories.html"><i class="bi bi-chat-dots"></i> Истории</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tests.html"><i class="bi bi-question-circle"></i> Тесты</a></li>
+                    <li class="nav-item"><a class="nav-link" href="library.html"><i class="bi bi-book"></i> Библиотека</a></li>
+                    <li class="nav-item"><a class="nav-link" href="calendar.html"><i class="bi bi-calendar-week"></i> Календарь</a></li>
+                    <li class="nav-item"><a class="nav-link" href="lawyers.html"><i class="bi bi-briefcase-fill"></i> Помощь юриста</a></li>
+                </ul>
+                
+                
+                <form class="d-flex mx-3" id="searchForm" onsubmit="return searchSite(event)">
+                    <div class="search-wrapper">
+                        <input class="form-control search-input" type="search" id="searchInput" placeholder="Поиск по сайту..." aria-label="Search">
+                        <button class="btn btn-search" type="submit"><i class="bi bi-search"></i></button>
+                    </div>
+                </form>
+                
+                <div class="d-flex gap-2">
+                    <button id="themeToggleBtn" class="btn btn-outline-light btn-sm"><i class="bi bi-moon-stars"></i></button>
+                    <button id="blindModeBtn" class="btn btn-outline-light btn-sm"><i class="bi bi-textarea-t"></i></button>
+                    <button id="emergencyExitBtn" class="btn btn-danger btn-sm"><i class="bi bi-x-octagon"></i> Выход</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+   
+    <div class="modal fade" id="searchResultsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title"><i class="bi bi-search"></i> Результаты поиска</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div id="searchResultsBody" class="modal-body"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-5 pt-4">
+        
+        <div id="historyAlert" class="alert alert-blue alert-dismissible fade show" role="alert">
+            <i class="bi bi-shield-lock"></i> <strong>Напоминание безопасности:</strong> Очистите историю браузера (Ctrl+Shift+Del)
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        
+        <div class="hero-section text-center py-5">
+            <h1 class="display-4 fw-bold">Вы не одни</h1>
+            <p class="lead">Безопасное пространство для женщин, переживших домашнее насилие</p>
+            <div class="mt-4">
+                <button class="btn btn-primary btn-lg me-2" onclick="window.location.href='chat.html'"><i class="bi bi-chat-dots"></i> Чат поддержки</button>
+                <button id="panicBtn" class="btn btn-danger btn-lg"><i class="bi bi-shield-shaded"></i> SOS помощь</button>
+                <button class="btn btn-info btn-lg" onclick="window.location.href='lawyers.html'"><i class="bi bi-briefcase-fill"></i> Консультация юриста</button>
+            </div>
+        </div>
+
+        
+        <div class="row g-4 mt-4">
+            <div class="col-md-3">
+                <div class="card quick-card text-center p-3" onclick="window.location.href='instructions.html'">
+                    <div class="icon-circle"><i class="bi bi-list-check fs-1 text-primary"></i></div>
+                    <h5 class="mt-2">Инструкции</h5>
+                    <p class="small">4 пошаговых руководства</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card quick-card text-center p-3" onclick="window.location.href='guides.html'">
+                    <div class="icon-circle"><i class="bi bi-journal-bookmark-fill fs-1 text-primary"></i></div>
+                    <h5 class="mt-2">Методички</h5>
+                    <p class="small">4 подробных пособия</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card quick-card text-center p-3" onclick="window.location.href='articles.html'">
+                    <div class="icon-circle"><i class="bi bi-newspaper fs-1 text-primary"></i></div>
+                    <h5 class="mt-2">Статьи</h5>
+                    <p class="small">10 полезных статей</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card quick-card text-center p-3" onclick="window.location.href='lawyers.html'">
+                    <div class="icon-circle"><i class="bi bi-briefcase-fill fs-1 text-primary"></i></div>
+                    <h5 class="mt-2">Юристы</h5>
+                    <p class="small">Помощь специалистов</p>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="statistics-section mt-5">
+            <div class="text-center mb-4">
+                <h3 class="section-title"><i class="bi bi-globe2"></i> Мировая статистика</h3>
+                <p class="text-muted">Данные Всемирной организации здравоохранения (ВОЗ), 2024</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="stat-card-blue text-center">
+                        <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+                        <div class="stat-number-blue">
+                            <span class="counter" data-target="35">0</span><span>%</span>
+                        </div>
+                        <p class="stat-label">Женщин в мире<br>подвергались насилию</p>
+                        <div class="stat-progress">
+                            <div class="progress-bar-blue" style="width: 35%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card-blue text-center">
+                        <div class="stat-icon"><i class="bi bi-chat-dots-fill"></i></div>
+                        <div class="stat-number-blue">
+                            <span class="counter" data-target="70">0</span><span>%</span>
+                        </div>
+                        <p class="stat-label">Не сообщают<br>о случившемся</p>
+                        <div class="stat-progress">
+                            <div class="progress-bar-blue" style="width: 70%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card-blue text-center">
+                        <div class="stat-icon"><i class="bi bi-calendar-heart"></i></div>
+                        <div class="stat-number-blue">
+                            <span class="counter" data-target="137">0</span>
+                        </div>
+                        <p class="stat-label">Женщин в день<br>убивают партнёры</p>
+                        <div class="stat-progress">
+                            <div class="progress-bar-blue" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+       
+        <div class="row g-3 mt-4">
+            <div class="col-md-3 col-6">
+                <a href="spy-check.html" class="btn btn-outline-blue w-100 py-2"><i class="bi bi-shield-shaded"></i> Проверить на слежку</a>
+            </div>
+            <div class="col-md-3 col-6">
+                <a href="police-template.html" class="btn btn-outline-blue w-100 py-2"><i class="bi bi-file-text"></i> Шаблон заявления</a>
+            </div>
+            <div class="col-md-3 col-6">
+                <a href="tests.html" class="btn btn-outline-blue w-100 py-2"><i class="bi bi-question-circle"></i> Пройти тест</a>
+            </div>
+            <div class="col-md-3 col-6">
+                <a href="chat.html" class="btn btn-outline-blue w-100 py-2"><i class="bi bi-chat-dots"></i> Чат поддержки</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer mt-5 py-3 text-center">
+        <p class="mb-0">🕊️ Тихая Гавань — поддержка 24/7. Вы имеете право на безопасную жизнь.</p>
+        <p class="small mb-0">Горячая линия: <strong>8-800-700-00-00</strong> (круглосуточно, анонимно)</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
